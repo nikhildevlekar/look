@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>look — Repo Overview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.5; }
+  h1 { font-size: 1.8rem; font-weight: 700; }
+  h2 { font-size: 1.1rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem; }
+  h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+
+  .hero { padding: 2.5rem 2rem 1.5rem; border-bottom: 1px solid #1e293b; }
+  .hero p { color: #64748b; margin-top: .4rem; }
+
+  .grid { display: grid; grid-template-columns: 280px 1fr; gap: 0; min-height: calc(100vh - 100px); }
+  .sidebar { border-right: 1px solid #1e293b; padding: 1.5rem; }
+  .main { padding: 1.5rem 2rem; }
+
+  /* Repo tree */
+  .tree { font-family: monospace; font-size: .82rem; }
+  .tree ul { list-style: none; padding-left: 1.1rem; }
+  .tree > ul { padding-left: 0; }
+  .tree li { position: relative; padding: .12rem 0; }
+  .tree li::before { content: '├─ '; color: #334155; }
+  .tree li:last-child::before { content: '└─ '; color: #334155; }
+  .folder { color: #60a5fa; font-weight: 600; }
+  .file-csv { color: #34d399; }
+  .file-html { color: #fb923c; }
+  .file-js { color: #facc15; }
+  .file-css { color: #c084fc; }
+  .file-other { color: #94a3b8; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .card { background: #1e293b; border-radius: 8px; padding: 1.1rem 1.2rem; border: 1px solid #334155; }
+  .card .label { font-size: .72rem; color: #64748b; text-transform: uppercase; letter-spacing: .07em; }
+  .card .value { font-size: 1.6rem; font-weight: 700; color: #f1f5f9; margin-top: .1rem; }
+  .card .sub { font-size: .78rem; color: #64748b; margin-top: .15rem; }
+
+  /* Section boxes */
+  .section { background: #1a2236; border: 1px solid #1e293b; border-radius: 10px; padding: 1.4rem 1.6rem; margin-bottom: 1.5rem; }
+
+  /* SVG charts */
+  svg text { font-family: system-ui, sans-serif; }
+  .tick line { stroke: #334155; }
+  .domain { stroke: #334155; }
+  .bar-fill { fill: #3b82f6; transition: fill .15s; }
+  .bar-fill:hover { fill: #60a5fa; }
+  .bar-fill-warm { fill: #f97316; }
+  .bar-fill-warm:hover { fill: #fb923c; }
+  .line-path { fill: none; stroke: #818cf8; stroke-width: 2.5; }
+  .area-path { fill: url(#areaGrad); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .8rem; }
+  .legend-item { display: flex; align-items: center; gap: .35rem; font-size: .78rem; color: #94a3b8; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; background: #0f172a;
+    border: 1px solid #334155; border-radius: 6px; padding: .4rem .7rem;
+    font-size: .8rem; color: #e2e8f0; opacity: 0; transition: opacity .1s;
+    z-index: 100;
+  }
+
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
+  .proj-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1rem; }
+  .proj-card h4 { font-size: .9rem; color: #60a5fa; margin-bottom: .4rem; }
+  .proj-card p { font-size: .8rem; color: #64748b; }
+  .tag { display: inline-block; background: #1e3a5f; color: #93c5fd; border-radius: 4px; padding: .1rem .45rem; font-size: .7rem; margin: .15rem .1rem 0 0; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>look</h1>
+  <p>D3.js data visualization portfolio — 3 sub-projects, immigration &amp; coffee datasets</p>
+</div>
+
+<div class="grid">
+  <!-- Sidebar: repo tree -->
+  <aside class="sidebar">
+    <h2>Repo Structure</h2>
+    <div class="tree">
+      <ul>
+        <li><span class="folder">Genre/</span>
+          <ul>
+            <li><span class="file-html">index.html</span></li>
+            <li><span class="file-js">fp.js</span></li>
+            <li><span class="file-js">server.js</span></li>
+            <li><span class="file-csv">dataset.csv</span></li>
+            <li><span class="file-csv">Country.csv</span></li>
+            <li><span class="file-other">convertcsv.json</span></li>
+            <li><span class="folder">bower_components/</span>
+              <ul><li><span class="file-js">d3.js</span></li>
+                  <li><span class="file-js">simple-map-d3/</span></li></ul>
+            </li>
+            <li><span class="folder">node_modules/</span>
+              <ul><li><span class="file-other">connect</span></li>
+                  <li><span class="file-other">serve-static</span></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><span class="folder">Project/</span>
+          <ul>
+            <li><span class="file-html">index.html</span></li>
+            <li><span class="file-css">style.css</span></li>
+            <li><span class="file-csv">Bar.csv</span></li>
+            <li><span class="file-csv">Bar_US_Only.csv</span></li>
+            <li><span class="file-csv">map_data.csv</span></li>
+            <li><span class="folder">scripts/</span>
+              <ul><li><span class="file-js">datamaps.world.min.js</span></li>
+                  <li><span class="file-js">d3pie.js</span></li></ul>
+            </li>
+            <li><span class="folder">assets/</span>
+              <ul><li><span class="file-other">FlyBy.jpg</span></li>
+                  <li><span class="file-other">LaraCroft.jpg</span></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><span class="folder">practice/coffee-vis/</span>
+          <ul>
+            <li><span class="file-html">index.html</span></li>
+            <li><span class="file-js">js/coffee.js</span></li>
+            <li><span class="file-csv">data/CoffeeData.csv</span></li>
+            <li><span class="file-js">lib/d3.v3.js</span></li>
+          </ul>
+        </li>
+        <li><span class="file-other">README.md</span></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Stat cards -->
+    <div class="cards">
+      <div class="card">
+        <div class="label">Sub-projects</div>
+        <div class="value">3</div>
+        <div class="sub">Genre · Project · Coffee-vis</div>
+      </div>
+      <div class="card">
+        <div class="label">Immigration dataset</div>
+        <div class="value">190yr</div>
+        <div class="sub">1820–2013 · 79 countries</div>
+      </div>
+      <div class="card">
+        <div class="label">Tech stack</div>
+        <div class="value">D3 v3</div>
+        <div class="sub">Datamaps · d3pie · Bootstrap 3</div>
+      </div>
+    </div>
+
+    <!-- Sub-project descriptions -->
+    <div class="section">
+      <h2>Sub-projects</h2>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <h4>Genre/</h4>
+          <p>Grouped/stacked bar chart of U.S. immigration by European country of origin, served via a Node.js <code>connect</code> server.</p>
+          <div style="margin-top:.5rem">
+            <span class="tag">D3.js</span><span class="tag">Bower</span>
+            <span class="tag">Node.js</span><span class="tag">Bar chart</span>
+          </div>
+        </div>
+        <div class="proj-card">
+          <h4>Project/</h4>
+          <p>Full immigration trend analysis dashboard: world choropleth map, pie chart, bar chart, Bootstrap navbar.</p>
+          <div style="margin-top:.5rem">
+            <span class="tag">Datamaps</span><span class="tag">d3pie</span>
+            <span class="tag">Bootstrap 3</span><span class="tag">TopoJSON</span>
+          </div>
+        </div>
+        <div class="proj-card">
+          <h4>practice/coffee-vis/</h4>
+          <p>Scatter plot explorer with dropdown axes (sales, profit, date) for a retail coffee sales dataset.</p>
+          <div style="margin-top:.5rem">
+            <span class="tag">D3.js</span><span class="tag">Scatter plot</span>
+            <span class="tag">CSV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Immigration by decade (line + area) -->
+    <div class="section">
+      <h2>U.S. Immigration Total by Decade</h2>
+      <p style="font-size:.8rem;color:#64748b;margin-bottom:1rem">Source: dataset.csv / Bar.csv — total immigrants admitted per decade, 1820–2009</p>
+      <svg id="lineChart" width="100%" height="220"></svg>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div>Total immigrants</div>
+      </div>
+    </div>
+
+    <!-- Top source countries (horizontal bar) -->
+    <div class="section">
+      <h2>Top 15 Source Countries — All-Time Total (1820–2009)</h2>
+      <svg id="barChart" width="100%" height="360"></svg>
+    </div>
+
+    <!-- Coffee categories (mini bars) -->
+    <div class="section">
+      <h2>Coffee Dataset — Categories &amp; Sample Data</h2>
+      <p style="font-size:.8rem;color:#64748b;margin-bottom:1rem">
+        Retail beverage sales: date, sales, profit, region, state, category, type, caffeination level.
+        Categories: Coffee, Tea, Espresso, Herbal Tea.
+      </p>
+      <svg id="coffeeChart" width="100%" height="180"></svg>
+      <div class="legend" style="margin-top:.6rem">
+        <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>Sales</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div>Profit</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const decadeData = [
+  { period: "1820s", total: 128502 },
+  { period: "1830s", total: 538381 },
+  { period: "1840s", total: 1427337 },
+  { period: "1850s", total: 2814554 },
+  { period: "1860s", total: 2081261 },
+  { period: "1870s", total: 2742137 },
+  { period: "1880s", total: 5248568 },
+  { period: "1890s", total: 3694294 },
+  { period: "1900s", total: 8202388 },
+  { period: "1910s", total: 6347380 },
+  { period: "1920s", total: 4295510 },
+  { period: "1930s", total: 699375 },
+  { period: "1940s", total: 856608 },
+  { period: "1950s", total: 2499268 },
+  { period: "1960s", total: 3213749 },
+  { period: "1970s", total: 4248203 },
+  { period: "1980s", total: 6244379 },
+  { period: "1990s", total: 9775398 },
+  { period: "2000s", total: 10299430 },
+];
+
+const countryData = [
+  { country: "Mexico",      total: 7639465 },
+  { country: "Germany",     total: 7131682 },
+  { country: "Italy",       total: 5462327 },
+  { country: "Caribbean",   total: 4590396 },
+  { country: "Ireland",     total: 4784971 },
+  { country: "Canada",      total: 4756363 },
+  { country: "Russia",      total: 3973572 },
+  { country: "Philippines", total: 2553803 },
+  { country: "Austria",     total: 2732018 },
+  { country: "Hungary",     total: 2470271 },
+  { country: "China",       total: 1865534 },
+  { country: "Poland",      total: 1169546 },
+  { country: "Sweden",      total: 1277909 },
+  { country: "Norway",      total: 854158 },
+  { country: "Korea",       total: 1243263 },
+].sort((a, b) => b.total - a.total);
+
+// Coffee sample from first few rows (hardcoded for self-contained vis)
+const coffeeCategories = [
+  { category: "Herbal Tea", sales: 832, profit: 132 },
+  { category: "Espresso",   sales: 314, profit: 107 },
+  { category: "Coffee",     sales: 643, profit: 263 },
+  { category: "Tea",        sales: 100, profit: 30  },
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function fmtM(n) {
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+  return (n / 1e3).toFixed(0) + "K";
+}
+
+const tooltip = document.getElementById("tooltip");
+function showTip(e, html) {
+  tooltip.innerHTML = html;
+  tooltip.style.opacity = 1;
+  moveTip(e);
+}
+function moveTip(e) {
+  tooltip.style.left = (e.clientX + 12) + "px";
+  tooltip.style.top  = (e.clientY - 28) + "px";
+}
+function hideTip() { tooltip.style.opacity = 0; }
+
+// ── LINE CHART ───────────────────────────────────────────────────────────────
+function drawLine() {
+  const svg = document.getElementById("lineChart");
+  const W = svg.getBoundingClientRect().width || 700;
+  const H = 220;
+  const mg = { t: 20, r: 20, b: 40, l: 62 };
+  const w = W - mg.l - mg.r;
+  const h = H - mg.t - mg.b;
+  const n = decadeData.length;
+
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const maxVal = Math.max(...decadeData.map(d => d.total));
+  const xScale = i => mg.l + (i / (n - 1)) * w;
+  const yScale = v => mg.t + h - (v / maxVal) * h;
+
+  // defs gradient
+  const defs = `<defs>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>`;
+
+  // area path
+  let area = `M${xScale(0)},${yScale(0)} `;
+  decadeData.forEach((d, i) => { area += `L${xScale(i)},${yScale(d.total)} `; });
+  area += `L${xScale(n-1)},${mg.t + h} L${xScale(0)},${mg.t + h} Z`;
+
+  // line path
+  let line = `M${xScale(0)},${yScale(decadeData[0].total)}`;
+  decadeData.forEach((d, i) => { line += ` L${xScale(i)},${yScale(d.total)}`; });
+
+  // y-axis ticks
+  const yTicks = [0, 2.5e6, 5e6, 7.5e6, 10e6];
+  let yAxis = "";
+  yTicks.forEach(v => {
+    const y = yScale(v);
+    yAxis += `<line x1="${mg.l}" y1="${y}" x2="${mg.l + w}" y2="${y}" stroke="#1e293b" stroke-dasharray="4,3"/>
+              <text x="${mg.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#475569">${fmtM(v)}</text>`;
+  });
+
+  // x-axis labels (every other)
+  let xAxis = "";
+  decadeData.forEach((d, i) => {
+    if (i % 2 === 0) {
+      xAxis += `<text x="${xScale(i)}" y="${mg.t + h + 16}" text-anchor="middle" font-size="10" fill="#475569">${d.period}</text>`;
+    }
+  });
+
+  // dots
+  let dots = "";
+  decadeData.forEach((d, i) => {
+    dots += `<circle cx="${xScale(i)}" cy="${yScale(d.total)}" r="4" fill="#818cf8" stroke="#0f1117" stroke-width="1.5"
+      onmouseenter="showTip(event,'<b>${d.period}</b><br>${d.total.toLocaleString()} immigrants')"
+      onmousemove="moveTip(event)" onmouseleave="hideTip()" style="cursor:default"/>`;
+  });
+
+  svg.innerHTML = defs +
+    `<path class="area-path" d="${area}"/>` +
+    `<path class="line-path" d="${line}"/>` +
+    yAxis + xAxis + dots;
+}
+
+// ── HORIZONTAL BAR CHART ─────────────────────────────────────────────────────
+function drawBars() {
+  const svg = document.getElementById("barChart");
+  const W = svg.getBoundingClientRect().width || 700;
+  const H = 360;
+  const mg = { t: 10, r: 80, b: 20, l: 110 };
+  const w = W - mg.l - mg.r;
+  const h = H - mg.t - mg.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const barH = Math.floor(h / countryData.length) - 3;
+  const maxVal = countryData[0].total;
+  const colors = ["#3b82f6","#6366f1","#8b5cf6","#a855f7","#ec4899",
+                  "#ef4444","#f97316","#f59e0b","#10b981","#14b8a6",
+                  "#06b6d4","#0284c7","#7c3aed","#db2777","#16a34a"];
+
+  let html = "";
+  countryData.forEach((d, i) => {
+    const y = mg.t + i * (barH + 3);
+    const bw = (d.total / maxVal) * w;
+    html += `
+      <text x="${mg.l - 8}" y="${y + barH / 2 + 4}" text-anchor="end" font-size="11" fill="#94a3b8">${d.country}</text>
+      <rect x="${mg.l}" y="${y}" width="${bw}" height="${barH}" rx="3" fill="${colors[i]}" opacity="0.85"
+        onmouseenter="showTip(event,'<b>${d.country}</b><br>${d.total.toLocaleString()} total immigrants (1820–2009)')"
+        onmousemove="moveTip(event)" onmouseleave="hideTip()" style="cursor:default"/>
+      <text x="${mg.l + bw + 6}" y="${y + barH / 2 + 4}" font-size="11" fill="#64748b">${fmtM(d.total)}</text>`;
+  });
+
+  svg.innerHTML = html;
+}
+
+// ── COFFEE MINI BARS ─────────────────────────────────────────────────────────
+function drawCoffee() {
+  const svg = document.getElementById("coffeeChart");
+  const W = svg.getBoundingClientRect().width || 700;
+  const H = 180;
+  const mg = { t: 20, r: 30, b: 40, l: 80 };
+  const w = W - mg.l - mg.r;
+  const h = H - mg.t - mg.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const n = coffeeCategories.length;
+  const groupW = w / n;
+  const bw = groupW * 0.28;
+  const maxVal = Math.max(...coffeeCategories.map(d => d.sales));
+
+  let html = "";
+  coffeeCategories.forEach((d, i) => {
+    const cx = mg.l + i * groupW + groupW / 2;
+    const salesH = (d.sales / maxVal) * h;
+    const profH  = (d.profit / maxVal) * h;
+
+    // sales bar
+    html += `<rect x="${cx - bw - 2}" y="${mg.t + h - salesH}" width="${bw}" height="${salesH}" rx="2" fill="#f97316" opacity="0.85"
+      onmouseenter="showTip(event,'<b>${d.category}</b><br>Sales: ${d.sales}')"
+      onmousemove="moveTip(event)" onmouseleave="hideTip()"/>`;
+    // profit bar
+    html += `<rect x="${cx + 2}" y="${mg.t + h - profH}" width="${bw}" height="${profH}" rx="2" fill="#34d399" opacity="0.85"
+      onmouseenter="showTip(event,'<b>${d.category}</b><br>Profit: ${d.profit}')"
+      onmousemove="moveTip(event)" onmouseleave="hideTip()"/>`;
+    // label
+    html += `<text x="${cx}" y="${mg.t + h + 16}" text-anchor="middle" font-size="11" fill="#64748b">${d.category}</text>`;
+  });
+
+  // baseline
+  html += `<line x1="${mg.l}" y1="${mg.t + h}" x2="${mg.l + w}" y2="${mg.t + h}" stroke="#1e293b"/>`;
+
+  // y-axis label
+  html += `<text x="${mg.l - 10}" y="${mg.t + 6}" text-anchor="end" font-size="10" fill="#475569">${maxVal}</text>
+           <text x="${mg.l - 10}" y="${mg.t + h}" text-anchor="end" font-size="10" fill="#475569">0</text>`;
+
+  html += `<text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#475569">
+    * Sample from first date slice (Jan 1 2010, Colorado). Full dataset spans multiple regions &amp; years.
+  </text>`;
+
+  svg.innerHTML = html;
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener("load", () => {
+  drawLine();
+  drawBars();
+  drawCoffee();
+});
+window.addEventListener("resize", () => {
+  drawLine();
+  drawBars();
+  drawCoffee();
+});
+</script>
+</body>
+</html>
